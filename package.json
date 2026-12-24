@@ -1,0 +1,7 @@
+{
+  "name": "brainworks-io",
+  "private": true,
+  "scripts": {
+    "test": "node delivery.test.cjs"
+  }
+}

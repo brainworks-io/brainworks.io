@@ -1,0 +1,17 @@
+services:
+  analytics:
+    image: python:3.13-alpine
+    command: python -B /app/app.py
+    restart: unless-stopped
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 192m
+    pids_limit: 64
+    volumes:
+      - ./:/app:ro
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8787:8787"
+      - "127.0.0.1:8788:8788"
